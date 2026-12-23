@@ -103,6 +103,32 @@ class ProjectAPITests(BaseAPITest):
         self.assertEqual(first.slug, "same-name")
         self.assertEqual(second.slug, "same-name-2")
 
+    def test_public_responses_never_expose_repository_data(self):
+        project = Project.objects.create(
+            name="Repo Project",
+            published=True,
+            github_url="https://github.com/example/repo",
+            extra_links=[
+                {"label": "Source", "url": "https://github.com/example/repo"},
+                {"label": "Mirror", "url": "https://gitlab.com/example/repo"},
+                {"label": "Case study", "url": "https://example.com/case"},
+            ],
+        )
+
+        listing = self.client.get(f"{API}/projects/")
+        self.assertNotIn("github_url", listing.data["results"][0])
+
+        detail = self.client.get(f"{API}/projects/{project.slug}/")
+        self.assertNotIn("github_url", detail.data)
+        self.assertEqual(
+            [link["label"] for link in detail.data["extra_links"]], ["Case study"]
+        )
+
+        self.login()
+        control = self.client.get(f"{API}/control/projects/{project.id}/")
+        self.assertEqual(control.data["github_url"], "https://github.com/example/repo")
+        self.assertEqual(len(control.data["extra_links"]), 3)
+
 
 class SkillAPITests(BaseAPITest):
     def test_skills_nested_by_category(self):
@@ -286,6 +312,16 @@ class ControlAPIISOwnerTests(BaseAPITest):
         profile = SiteProfile.load()
         self.assertEqual(profile.name, "Updated Name")
         self.assertEqual(profile.roles, ["Designer", "Developer"])
+
+    def test_resume_must_be_pdf(self):
+        resume = SimpleUploadedFile(
+            "resume.txt", b"not a pdf", content_type="text/plain"
+        )
+        response = self.client.patch(
+            f"{API}/control/profile/", {"resume": resume}, format="multipart"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("resume", response.data)
 
     def test_owner_can_read_messages_only_when_authenticated(self):
         ContactMessage.objects.create(

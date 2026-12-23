@@ -195,14 +195,120 @@ Updated per phase. Status: `done`, `in progress`, `pending`.
 - **Verified at 320/360/375/390/430/768px:** no horizontal overflow, quote card
   inside the viewport, two info cards present, screenshots reviewed.
 
+## Five verified projects (2026-12-23)
+
+All five were added through the existing `Project` model (no hardcoded cards) with
+`python manage.py seed_projects --update`. The command is idempotent: it matches by
+slug or alias, so it updates the existing Furniture and Balaji records instead of
+creating duplicates. Every field (name, description, category, technology, live
+URL, GitHub URL, cover, featured, published, order) remains editable at
+`/control/projects/:id`.
+
+| # | Project | Live | GitHub | Stack (verified) | Status |
+| - | - | - | - | - | - |
+| 1 | SISTec No-Dues Management System | [no-dues-management-system.onrender.com](https://no-dues-management-system.onrender.com/login) | none (private) | not claimed - no public repo | published, featured |
+| 2 | GROW UP - Gym & Fitness Website | [gym-web-blond-nine.vercel.app](https://gym-web-blond-nine.vercel.app/) | [gym-web](https://github.com/Sameergupta2304/gym-web) | React, TypeScript, Vite, Tailwind CSS, Django, DRF, PostgreSQL | published, featured |
+| 3 | Mobile Store E-commerce Website | [mobile-web-nu-pink.vercel.app](https://mobile-web-nu-pink.vercel.app/) | [mobile-web](https://github.com/Sameergupta2304/mobile-web) | React, TypeScript, Vite, Framer Motion | published, featured |
+| 4 | Furniture E-commerce Website | [furniture-e-commerce-eight-pi.vercel.app](https://furniture-e-commerce-eight-pi.vercel.app/) | [Furniture-E-commerce](https://github.com/Sameergupta2304/Furniture-E-commerce) | HTML, CSS, JavaScript | published, featured |
+| 5 | Balaji Kirana Store | [balajikiranastore.in](https://www.balajikiranastore.in/) | [balaji-kirana-store](https://github.com/Sameergupta2304/balaji-kirana-store) | Django, Python, HTML, CSS, JavaScript | published, featured |
+
+### Verification evidence
+
+- **Repository-to-deployment mapping:** Gym and Mobile repos declare the exact
+  live URLs as their GitHub `homepage`. Furniture's deployed HTML is identical to
+  the repository `index.html` (whitespace-normalised, same 9100 characters and the
+  same asset references). Balaji's custom domain serves the Django templates and
+  static assets from its repository. No-Dues has no public repository.
+- **No-Dues:** the live portal responds and the GitHub URL is empty. The frontend
+  renders a non-linked "Private Repository" badge instead of a fabricated link.
+- **Technologies:** extracted from `frontend/package.json`,
+  `backend/requirements.txt`, `package.json` and `requirements.txt`; the No-Dues
+  stack is intentionally empty because nothing could be verified.
+- **Images:** genuine desktop and mobile screenshots of each deployment were
+  captured with headless Edge, converted to WebP (desktop covers; mobile
+  homepage gallery images) and stored under `backend/media/projects/`.
+- **Presentation:** desktop project grid now exposes live/source actions outside
+  the card link; the mobile project list shows Live Website / Source Code or the
+  Private Repository label; the detail page uses "View Live Website" and
+  "View Source Code".
+- **Validation:** `npm run typecheck` clean, `npm run build` succeeds, the public
+  API returns the five projects with correct URLs, covers serve as `image/webp`,
+  and the rendered home page was screenshotted to confirm all five appear.
+
+## Repository links removed from public site (2026-12-23)
+
+- **Public API:** `ProjectListSerializer` no longer returns `github_url`, and a new
+  `PublicProjectDetailSerializer` (used only by the public viewset) omits
+  `github_url` and `published`. The owner dashboard keeps the full
+  `ProjectDetailSerializer`, so repository URLs remain privately editable at
+  `/control/projects/:id` without being exposed publicly.
+- **Frontend:** project cards (desktop and mobile) and the project detail page now
+  show only **View Live Project** when a live URL exists. GitHub/source-code
+  buttons, GitHub icons and the "Private Repository" badge were removed; projects
+  without a live URL render no action.
+- **Composition:** the desktop card action is an outlined pill in the space the
+  repository buttons used; the mobile card keeps its large image and makes the
+  title a link to the case study instead of a separate "Case study" action.
+- **Social link:** the GitHub profile link was hidden from public social lists
+  (`visible=False`, reversible from `/control/social-links`); no repository was
+  deleted or changed.
+- **Verified:** `tsc --noEmit` clean, production build succeeds, 26 backend tests
+  pass, public `/api/v1/projects/` and detail responses contain no `github_url`,
+  and desktop/mobile renders show live-only actions with no empty button spaces.
+
+## Public repository links removed (2026-12-23)
+
+- The public project API uses dedicated serializers: the list and detail
+  responses expose `live_url` but never `github_url`. The owner control API
+  keeps the full project data, including repository URLs.
+- Extra links entered in the dashboard are filtered on the public detail
+  endpoint when they point at a repository host (GitHub, GitLab, Bitbucket,
+  Codeberg, SourceForge), so a pasted repository URL can never leak publicly.
+- Public project actions are limited to "View Live Project" (desktop featured
+  and grid cards, mobile project stories, project detail). Projects without a
+  live URL render no button. No GitHub icons, source buttons or empty button
+  slots remain.
+- The GitHub profile social link is hidden in the CMS (`visible = false`), so
+  no GitHub link appears anywhere on the public site. It can be re-enabled in
+  Social links if desired.
+- Verified in a browser at 1440px and 390px across all five published
+  projects: zero repository links, five working live links (all `_blank`), and
+  project detail pages with no repository UI. Backend suite: 27 tests passing.
+
+## Multi-cursor assembly intro (2026-12-23)
+
+- **New module** `src/components/intro/`: `AssemblyIntro` (GSAP timeline,
+  skip, safety timeout, focus and scroll handling), `MiniPortfolio` (the
+  miniature being assembled from the real CMS profile), `Cursor` (labelled
+  pointer + click pulse) and `ReplayIntroButton`.
+- **Session policy** in `src/lib/intro.ts`: plays once per browser session
+  (`sg-intro-seen-v1`) on the home page only, never on hash deep links and never
+  with reduced motion. The footer replay control clears the flag and returns
+  home.
+- **Sequence:** Designer builds the navbar and layout frame; Developer reveals
+  the name and types the introduction; Photographer drags the real portrait into
+  the hero slot; Motion Designer adds the role and metadata; Finisher adds the
+  CTAs, gold underline and decorative ring; a completion moment fades into the
+  real portfolio. Desktop runs five cursors for ~7.6s including the fade.
+- **Mobile:** three cursors (Designer, Developer, Photographer) and a simplified
+  ~4.7s sequence.
+- **Safety:** content is mounted underneath the overlay, `Skip intro` and Escape
+  dismiss it, a 15s timeout guarantees dismissal, and the overlay unmounts into
+  the real page. No backend, dashboard, model or API changes.
+- **Verified:** first desktop visit (5 cursors, ~7.6s), no replay on reload,
+  skip, reduced motion, mobile (3 cursors, ~4.7s, no overflow), direct
+  `/#projects` (no intro, correct position), dashboard login unaffected, replay
+  control, and a successful production build with no console errors.
+
 ## Notes and deliberate gaps
 
 - The professional photograph and project images did not exist in the repo.
   The hero uses an elegant monogram plate until a portrait is uploaded at
   `/control/profile`. The OG share image (`public/og-cover.png`) was generated
-  locally with `scripts/generate_og.py`.
-- Balaji Kirana Store and CertiChain are seeded as drafts - no descriptions,
-  stacks or URLs were invented.
+  locally with `scripts/generate_og.py`. Real project covers were added on
+  2026-12-23 from the deployed sites (see above).
+- CertiChain remains a draft - no descriptions, stacks or URLs were invented.
+  Balaji Kirana Store is now published with verified content.
 - Organisation, experience, achievements and interests are empty until real
   information is added; the public site hides those sections.
 - `public/sitemap.xml`, `public/robots.txt` and the canonical URL use the current

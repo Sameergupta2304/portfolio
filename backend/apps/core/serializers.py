@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from .models import Interest, SiteSection, SiteSettings, SocialLink
+from .validators import validate_image_upload
 
 
 class SiteSettingsSerializer(serializers.ModelSerializer):
@@ -20,6 +21,9 @@ class SiteSettingsSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
         read_only_fields = ["updated_at"]
+
+    def validate_og_image(self, value):
+        return validate_image_upload(value) if value else value
 
 
 class SiteSectionSerializer(serializers.ModelSerializer):
@@ -43,3 +47,6 @@ class InterestSerializer(serializers.ModelSerializer):
         model = Interest
         fields = ["id", "title", "description", "image", "order"]
         read_only_fields = ["id"]
+
+    def validate_image(self, value):
+        return validate_image_upload(value) if value else value

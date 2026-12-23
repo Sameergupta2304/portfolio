@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { EASE_LUX } from '../../lib/ease';
 import { useProfile, useSocialLinks } from '../../lib/queries';
+import { useIntroActive } from '../intro/IntroContext';
 import { SocialIcon } from '../ui/SocialIcon';
 import { MobileContainer } from './MobilePrimitives';
 
@@ -15,6 +16,7 @@ const DEFAULT_ROLES = [
 
 export function MobileHero() {
   const reduced = useReducedMotion();
+  const introActive = useIntroActive();
   const { data: profile } = useProfile();
   const { data: socials } = useSocialLinks();
 
@@ -22,13 +24,13 @@ export function MobileHero() {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    if (reduced || roles.length < 2) return;
+    if (reduced || introActive || roles.length < 2) return;
     const timer = window.setInterval(
       () => setRoleIndex((index) => (index + 1) % roles.length),
       3400,
     );
     return () => window.clearInterval(timer);
-  }, [roles.length, reduced]);
+  }, [roles.length, reduced, introActive]);
 
   useEffect(() => {
     if (roleIndex >= roles.length) setRoleIndex(0);
@@ -46,7 +48,8 @@ export function MobileHero() {
 
       <MobileContainer>
         <motion.figure
-          initial={reduced ? false : { opacity: 0, scale: 1.02 }}
+          data-intro-target="portrait"
+          initial={reduced || introActive ? false : { opacity: 0, scale: 1.02 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: EASE_LUX }}
           className="relative mx-auto m-0 w-full max-w-[430px]"
@@ -77,7 +80,10 @@ export function MobileHero() {
           </div>
         </motion.figure>
 
-        <div className="mx-auto mt-4 flex w-full max-w-[430px] items-center gap-3">
+        <div
+          data-intro-target="portrait-meta"
+          className="mx-auto mt-4 flex w-full max-w-[430px] items-center gap-3"
+        >
           <span className="h-1 w-1 rounded-full bg-gold" aria-hidden />
           <span className="text-[8px] uppercase tracking-[0.2em] text-muted">{name}</span>
           <span className="h-px flex-1 bg-line" aria-hidden />
@@ -88,7 +94,8 @@ export function MobileHero() {
 
         <div className="mt-10">
           <motion.p
-            initial={reduced ? false : { opacity: 0, y: 10 }}
+            data-intro-target="eyebrow"
+            initial={reduced || introActive ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2, ease: EASE_LUX }}
             className="text-[9px] font-semibold uppercase leading-relaxed tracking-[0.24em] text-gold"
@@ -96,13 +103,17 @@ export function MobileHero() {
             {profile?.positioning || 'Developer. Builder. Creative Thinker.'}
           </motion.p>
 
-          <h1 className="mt-4 font-serif text-[clamp(46px,13vw,64px)] leading-[0.95] tracking-[-0.03em] text-ink">
+          <h1
+            data-intro-anchor="name"
+            className="mt-4 font-serif text-[clamp(46px,13vw,64px)] leading-[0.95] tracking-[-0.03em] text-ink"
+          >
             <span className="sr-only">{name}</span>
             {words.map((word, index) => (
               <span key={`${word}-${index}`} aria-hidden className="block">
                 <motion.span
+                  data-intro-target="name-word"
                   className="inline-block"
-                  initial={reduced ? false : { opacity: 0, y: 18 }}
+                  initial={reduced || introActive ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: 0.8,
@@ -116,7 +127,7 @@ export function MobileHero() {
             ))}
           </h1>
 
-          <div className="mt-4 flex min-h-7 items-center gap-3">
+          <div data-intro-target="role" className="mt-4 flex min-h-7 items-center gap-3">
             <span className="h-px w-5 bg-taupe" aria-hidden />
             <div className="relative overflow-hidden">
               <AnimatePresence mode="wait" initial={false}>
@@ -135,7 +146,8 @@ export function MobileHero() {
           </div>
 
           <motion.p
-            initial={reduced ? false : { opacity: 0, y: 12 }}
+            data-intro-target="intro"
+            initial={reduced || introActive ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5, ease: EASE_LUX }}
             className="mt-5 text-[14px] leading-[1.8] text-muted"
@@ -145,7 +157,8 @@ export function MobileHero() {
           </motion.p>
 
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 12 }}
+            data-intro-target="cta"
+            initial={reduced || introActive ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.62, ease: EASE_LUX }}
             className="mt-7 grid gap-2.5"
@@ -162,7 +175,8 @@ export function MobileHero() {
 
           {socials?.length ? (
             <motion.div
-              initial={reduced ? false : { opacity: 0 }}
+              data-intro-target="socials"
+              initial={reduced || introActive ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.75 }}
               className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-5"

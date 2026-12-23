@@ -60,6 +60,34 @@ function ProjectMeta({ project }: { project: ProjectSummary }) {
   );
 }
 
+function ProjectActions({
+  project,
+  className = '',
+}: {
+  project: ProjectSummary;
+  className?: string;
+}) {
+  if (!project.live_url) return null;
+
+  return (
+    <div className={className}>
+      <a
+        href={project.live_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group/live inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-white/50 px-4 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-taupe hover:bg-white"
+      >
+        View Live Project
+        <ArrowUpRight
+          size={11}
+          className="transition-transform duration-300 group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5"
+          aria-hidden
+        />
+      </a>
+    </div>
+  );
+}
+
 export function ProjectsSection() {
   const { data: projects, isLoading } = useProjects();
   const section = useSection('projects');
@@ -103,16 +131,15 @@ export function ProjectsSection() {
 
         {lead && (
           <Reveal className="mt-14">
-            <Link
-              to={`/work/${lead.slug}`}
-              className="group grid items-end gap-8 border-b border-line pb-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14"
-            >
-              <ProjectMedia
-                project={lead}
-                aspect="aspect-[16/10]"
-                priority
-                className="transition-shadow duration-700 group-hover:shadow-lux"
-              />
+            <article className="group grid items-end gap-8 border-b border-line pb-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
+              <Link to={`/work/${lead.slug}`} className="block">
+                <ProjectMedia
+                  project={lead}
+                  aspect="aspect-[16/10]"
+                  priority
+                  className="transition-shadow duration-700 group-hover:shadow-lux"
+                />
+              </Link>
               <div className="lg:pb-4">
                 <div className="flex items-center justify-between gap-4 text-[9px] uppercase tracking-label text-gold">
                   <span>Featured - 01</span>
@@ -124,9 +151,11 @@ export function ProjectsSection() {
                     />
                   </span>
                 </div>
-                <h3 className="mt-5 font-serif text-3xl leading-[1.08] text-ink sm:text-4xl lg:text-[2.9rem]">
-                  {lead.name}
-                </h3>
+                <Link to={`/work/${lead.slug}`}>
+                  <h3 className="mt-5 font-serif text-3xl leading-[1.08] text-ink sm:text-4xl lg:text-[2.9rem]">
+                    {lead.name}
+                  </h3>
+                </Link>
                 {lead.short_description && (
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
                     {lead.short_description}
@@ -135,11 +164,9 @@ export function ProjectsSection() {
                 <div className="mt-6">
                   <ProjectMeta project={lead} />
                 </div>
-                <span className="mt-7 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
-                  <span className="link-underline">View project</span>
-                </span>
+                <ProjectActions project={lead} className="mt-7" />
               </div>
-            </Link>
+            </article>
           </Reveal>
         )}
 
@@ -147,31 +174,34 @@ export function ProjectsSection() {
           <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2">
             {rest.map((project, index) => (
               <Reveal key={project.id} delay={0.06 * index}>
-                <Link to={`/work/${project.slug}`} className="group block">
-                  <ProjectMedia
-                    project={project}
-                    aspect="aspect-[4/3]"
-                    className="transition-shadow duration-700 group-hover:shadow-lux"
-                  />
-                  <div className="mt-5 flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="font-serif text-2xl leading-tight text-ink sm:text-[1.7rem]">
-                        {project.name}
-                      </h3>
-                      {project.short_description && (
-                        <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
-                          {project.short_description}
-                        </p>
-                      )}
-                      <div className="mt-4">
-                        <ProjectMeta project={project} />
+                <article className="group">
+                  <Link to={`/work/${project.slug}`} className="block">
+                    <ProjectMedia
+                      project={project}
+                      aspect="aspect-[4/3]"
+                      className="transition-shadow duration-700 group-hover:shadow-lux"
+                    />
+                    <div className="mt-5 flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-serif text-2xl leading-tight text-ink sm:text-[1.7rem]">
+                          {project.name}
+                        </h3>
+                        {project.short_description && (
+                          <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
+                            {project.short_description}
+                          </p>
+                        )}
+                        <div className="mt-4">
+                          <ProjectMeta project={project} />
+                        </div>
                       </div>
+                      <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-white/40 transition-all duration-500 group-hover:border-taupe group-hover:bg-white">
+                        <ArrowUpRight size={13} aria-hidden />
+                      </span>
                     </div>
-                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-white/40 transition-all duration-500 group-hover:border-taupe group-hover:bg-white">
-                      <ArrowUpRight size={13} aria-hidden />
-                    </span>
-                  </div>
-                </Link>
+                  </Link>
+                  <ProjectActions project={project} className="mt-4" />
+                </article>
               </Reveal>
             ))}
           </div>

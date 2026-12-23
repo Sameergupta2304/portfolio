@@ -68,7 +68,6 @@ export interface ProjectSummary {
   completed_on: string | null;
   order: number;
   live_url: string;
-  github_url: string;
 }
 
 export interface Project extends Omit<ProjectSummary, 'image_count'> {
@@ -81,6 +80,9 @@ export interface Project extends Omit<ProjectSummary, 'image_count'> {
   created_at?: string;
   updated_at?: string;
 }
+
+/** Public project detail: repository and publishing data are not exposed. */
+export type PublicProject = Omit<Project, 'github_url' | 'published'>;
 
 export interface Skill {
   id: number;

@@ -23,15 +23,34 @@ def env_list(name: str, default: str = "") -> list[str]:
     return [item.strip() for item in raw.split(",") if item.strip()]
 
 
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "dev-only-insecure-key-change-me-before-deploying-anywhere",
-)
-DEBUG = env_bool("DJANGO_DEBUG", True)
+# Render injects the public hostname; use it to default to production mode and
+# to trust the host without hardcoding the service name.
+RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+DEBUG = env_bool("DJANGO_DEBUG", not bool(RENDER_EXTERNAL_HOSTNAME))
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise RuntimeError(
+            "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is False."
+        )
+    SECRET_KEY = "dev-only-insecure-key-change-me-before-deploying-anywhere"
+
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver")
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:5173")
-DEV_ORIGINS = f"{FRONTEND_URL},http://localhost:5173,http://127.0.0.1:5173"
+# In production only the configured frontend is trusted by default; localhost
+# origins are added automatically during local development.
+if DEBUG:
+    DEFAULT_ORIGINS = ",".join(
+        dict.fromkeys(
+            [FRONTEND_URL, "http://localhost:5173", "http://127.0.0.1:5173"]
+        )
+    )
+else:
+    DEFAULT_ORIGINS = FRONTEND_URL
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -85,9 +104,18 @@ ASGI_APPLICATION = "config.asgi.application"
 DATABASES = {
     "default": dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
-        conn_max_age=600,
+        conn_max_age=int(os.environ.get("DB_CONN_MAX_AGE", "600")),
+        conn_health_checks=True,
     )
 }
+
+# Supabase (and Render PostgreSQL) require TLS. Local SQLite is unaffected.
+# A sslmode already present in DATABASE_URL is preserved.
+if DATABASES["default"].get("ENGINE") == "django.db.backends.postgresql":
+    DATABASES["default"].setdefault("OPTIONS", {})
+    DATABASES["default"]["OPTIONS"].setdefault(
+        "sslmode", os.environ.get("DB_SSLMODE", "require")
+    )
 
 AUTHENTICATION_BACKENDS = [
     "apps.accounts.backends.EmailOrUsernameBackend",
@@ -129,26 +157,32 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # --- Sessions / CSRF / CORS -------------------------------------------------
 
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = os.environ.get("COOKIE_SAMESITE", "Lax")
+# The SPA and API live on different sites in production, so the session and
+# CSRF cookies must be SameSite=None there (which requires Secure).
+SESSION_COOKIE_SAMESITE = os.environ.get(
+    "COOKIE_SAMESITE", "Lax" if DEBUG else "None"
+)
 CSRF_COOKIE_SAMESITE = SESSION_COOKIE_SAMESITE
 SESSION_COOKIE_SECURE = env_bool("COOKIE_SECURE", not DEBUG)
 CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
 CSRF_COOKIE_HTTPONLY = False
 CSRF_TRUSTED_ORIGINS = env_list(
-    "CSRF_TRUSTED_ORIGINS", DEV_ORIGINS
+    "CSRF_TRUSTED_ORIGINS", DEFAULT_ORIGINS
 )
 SESSION_COOKIE_AGE = 60 * 60 * 12
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
+    # Render's internal health probe must receive 200, not a 301.
+    SECURE_REDIRECT_EXEMPT = [r"^api/v1/health/$"]
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"
 
-CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", DEV_ORIGINS)
+CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", DEFAULT_ORIGINS)
 CORS_ALLOW_CREDENTIALS = True
 
 # --- REST framework --------------------------------------------------------

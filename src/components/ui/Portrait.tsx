@@ -4,6 +4,7 @@ import { EASE_LUX } from '../../lib/ease';
 import { useParallax } from '../../lib/motion';
 import type { Profile } from '../../lib/types';
 import { initials } from '../../lib/format';
+import { useIntroActive } from '../intro/IntroContext';
 
 interface PortraitProps {
   profile?: Profile;
@@ -11,6 +12,7 @@ interface PortraitProps {
 
 export function Portrait({ profile }: PortraitProps) {
   const reduced = useReducedMotion();
+  const introActive = useIntroActive();
   const imageRef = useRef<HTMLDivElement>(null);
   useParallax(imageRef, 5);
 
@@ -18,14 +20,17 @@ export function Portrait({ profile }: PortraitProps) {
   const monogram = initials(name) || 'SG';
 
   return (
-    <figure className="relative mx-auto m-0 w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[510px]">
+    <figure
+      data-intro-target="portrait"
+      className="relative mx-auto m-0 w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[510px]"
+    >
       <div className="relative">
         <div
           aria-hidden
           className="absolute -inset-2 rounded-[2.8rem] border border-champagne sm:-inset-4"
         />
         <motion.div
-          initial={reduced ? false : { clipPath: 'inset(100% 0 0 0)' }}
+          initial={reduced || introActive ? false : { clipPath: 'inset(100% 0 0 0)' }}
           animate={{ clipPath: 'inset(0% 0 0 0)' }}
           transition={{ duration: 1.3, ease: EASE_LUX, delay: 0.2 }}
           className="group relative overflow-hidden rounded-[2.2rem] border border-white/80 bg-sand shadow-lux sm:rounded-[2.4rem]"

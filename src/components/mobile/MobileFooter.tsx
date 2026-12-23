@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useProfile, useSettings, useSocialLinks } from '../../lib/queries';
 import { useSectionNavigation } from '../../lib/useSectionNavigation';
+import { ReplayIntroButton } from '../intro/ReplayIntroButton';
 import { SocialIcon } from '../ui/SocialIcon';
 
 const LINKS = [
@@ -30,13 +31,16 @@ export function MobileFooter() {
               {profile?.name || 'Sameer Gupta'}
             </span>
           </Link>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white/40 px-3 text-[9px] uppercase tracking-[0.16em] text-muted"
-          >
-            Top <ArrowUp size={11} aria-hidden />
-          </button>
+          <div className="flex items-center gap-1.5">
+            <ReplayIntroButton className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white/40 px-3 text-[9px] uppercase tracking-[0.16em] text-muted" />
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white/40 px-3 text-[9px] uppercase tracking-[0.16em] text-muted"
+            >
+              Top <ArrowUp size={11} aria-hidden />
+            </button>
+          </div>
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-muted">

@@ -8,6 +8,7 @@ from .serializers import (
     ProjectDetailSerializer,
     ProjectImageSerializer,
     ProjectListSerializer,
+    PublicProjectDetailSerializer,
 )
 
 
@@ -19,7 +20,7 @@ class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_serializer_class(self):
         if self.action == "retrieve":
-            return ProjectDetailSerializer
+            return PublicProjectDetailSerializer
         return ProjectListSerializer
 
 

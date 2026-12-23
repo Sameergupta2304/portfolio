@@ -213,6 +213,24 @@ body::after {
   }
 }
 
+/*
+ * Assembly intro: the REAL header/hero elements are hidden before first paint
+ * and revealed by the cursor timeline. Inline GSAP styles override this rule.
+ */
+html.intro-active,
+html.intro-active body {
+  overflow: hidden;
+}
+
+.intro-active [data-intro-target] {
+  visibility: hidden;
+  transition: none !important;
+}
+
+.intro-active [data-intro-target] * {
+  transition: none !important;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

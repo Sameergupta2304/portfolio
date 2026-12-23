@@ -14,7 +14,8 @@ from a single owner dashboard at `/control`.
 - **Backend:** Python, Django 6, Django REST Framework, PostgreSQL (SQLite locally).
 - **Auth:** Django session authentication + CSRF, one owner account, no public signup.
 - **Media:** local filesystem in development, Cloudinary when configured.
-- **Deploy:** Vercel (frontend), Render (backend + PostgreSQL).
+- **Deploy:** Vercel (frontend), Render (backend), Supabase PostgreSQL and
+  Cloudinary media.
 
 ## Features
 
@@ -82,6 +83,7 @@ There is no registration screen by design.
 
 ```powershell
 python manage.py seed_portfolio   # idempotent, preserves dashboard edits
+python manage.py seed_projects    # upsert the five verified projects (add --update to refresh)
 python manage.py create_owner --email you@example.com --password "long-password"
 ```
 
@@ -121,5 +123,7 @@ Copy `.env.example` to `.env` and fill in values. Never commit secrets.
 - [REBUILD_PLAN.md](REBUILD_PLAN.md) - phased plan
 - [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) - light luxury visual language
 - [ARCHITECTURE.md](ARCHITECTURE.md) - models, API and frontend structure
-- [DEPLOYMENT.md](DEPLOYMENT.md) - Vercel + Render + PostgreSQL + Cloudinary
+- [PRODUCTION_AUDIT.md](PRODUCTION_AUDIT.md) - production readiness findings
+- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) - Supabase + Render + Vercel + Cloudinary
+- [DEPLOYMENT.md](DEPLOYMENT.md) - earlier generic deployment notes
 - [IMPLEMENTATION_PROGRESS.md](IMPLEMENTATION_PROGRESS.md) - phase log

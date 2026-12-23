@@ -12,3 +12,5 @@ backend/media
 backend/staticfiles
 .DS_Store
 *.log
+
+backend-sqlite-data.json

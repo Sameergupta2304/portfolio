@@ -1,3 +1,6 @@
+import os
+
+from django.conf import settings
 from rest_framework import serializers
 
 from apps.projects.models import Project
@@ -32,6 +35,18 @@ class SiteProfileSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
         read_only_fields = ["updated_at"]
+
+    def validate_resume(self, value):
+        if not value:
+            return value
+        extension = os.path.splitext(value.name)[1].lower()
+        if extension != ".pdf":
+            raise serializers.ValidationError("The resume must be a PDF file.")
+        if value.size > settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024:
+            raise serializers.ValidationError(
+                f"The resume is larger than {settings.MAX_UPLOAD_SIZE_MB} MB."
+            )
+        return value
 
 
 class OrganizationImageSerializer(serializers.ModelSerializer):

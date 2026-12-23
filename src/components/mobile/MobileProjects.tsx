@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { formatDate } from '../../lib/format';
 import { useProjects, useSection } from '../../lib/queries';
@@ -64,9 +64,11 @@ export function MobileProjects() {
                 </div>
               </Link>
 
-              <h3 className="mt-4 font-serif text-2xl leading-tight tracking-tight text-ink">
-                {project.name}
-              </h3>
+              <Link to={`/work/${project.slug}`} className="mt-4 block">
+                <h3 className="font-serif text-2xl leading-tight tracking-tight text-ink">
+                  {project.name}
+                </h3>
+              </Link>
 
               {project.short_description && (
                 <p className="mt-2 text-[13px] leading-[1.75] text-muted">
@@ -95,25 +97,9 @@ export function MobileProjects() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-10 items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink"
                   >
-                    Live <ArrowUpRight size={11} aria-hidden />
+                    View Live Project <ArrowUpRight size={11} aria-hidden />
                   </a>
                 )}
-                {project.github_url && (
-                  <a
-                    href={project.github_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink"
-                  >
-                    GitHub <ArrowUpRight size={11} aria-hidden />
-                  </a>
-                )}
-                <Link
-                  to={`/work/${project.slug}`}
-                  className="ml-auto inline-flex min-h-10 items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-gold"
-                >
-                  Case study <ArrowRight size={11} aria-hidden />
-                </Link>
               </div>
             </article>
           </MobileReveal>

@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { Skeleton } from '../components/ui/Primitives';
 import { ProjectVisual } from '../components/ui/ProjectVisual';
-import { SocialIcon } from '../components/ui/SocialIcon';
 import { formatDate, paragraphs } from '../lib/format';
 import { usePageMeta } from '../lib/seo';
 import { useProject } from '../lib/queries';
@@ -48,8 +47,7 @@ export default function ProjectDetailPage() {
   }
 
   const links = [
-    project.live_url && { label: 'Live site', url: project.live_url, kind: 'live' },
-    project.github_url && { label: 'GitHub', url: project.github_url, kind: 'github' },
+    project.live_url && { label: 'View Live Project', url: project.live_url, kind: 'live' },
     ...project.extra_links.map((link) => ({ ...link, kind: 'extra' })),
   ].filter(Boolean) as { label: string; url: string; kind: string }[];
 
@@ -102,9 +100,6 @@ export default function ProjectDetailPage() {
                     rel="noopener noreferrer"
                     className={link.kind === 'live' ? 'btn-primary !min-h-10 !px-5' : 'btn-ghost !min-h-10 !px-5'}
                   >
-                    {link.kind === 'github' && (
-                      <SocialIcon platform="github" size={13} />
-                    )}
                     {link.label}
                     <ArrowUpRight size={12} aria-hidden />
                   </a>

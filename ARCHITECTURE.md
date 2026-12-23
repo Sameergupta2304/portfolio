@@ -102,4 +102,4 @@ Private (`/control/`, requires authenticated owner):
 ## Environments
 
 - Local: Vite dev server (`:5173`) proxying `/api` to Django (`:8000`), SQLite.
-- Production: Vercel SPA + Render Django + PostgreSQL + Cloudinary.
+- Production: Vercel SPA + Render Django + Supabase PostgreSQL + Cloudinary.

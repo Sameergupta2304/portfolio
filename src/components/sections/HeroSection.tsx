@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { EASE_LUX } from '../../lib/ease';
 import { useProfile, useSettings, useSocialLinks } from '../../lib/queries';
+import { useIntroActive } from '../intro/IntroContext';
 import { Container } from '../ui/Container';
 import { Portrait } from '../ui/Portrait';
 import { SocialIcon } from '../ui/SocialIcon';
@@ -16,6 +17,7 @@ const DEFAULT_ROLES = [
 
 export function HeroSection() {
   const reduced = useReducedMotion();
+  const introActive = useIntroActive();
   const { data: profile } = useProfile();
   const { data: settings } = useSettings();
   const { data: socials } = useSocialLinks();
@@ -24,13 +26,13 @@ export function HeroSection() {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    if (reduced || roles.length < 2) return;
+    if (reduced || introActive || roles.length < 2) return;
     const timer = window.setInterval(
       () => setRoleIndex((index) => (index + 1) % roles.length),
       3200,
     );
     return () => window.clearInterval(timer);
-  }, [roles.length, reduced]);
+  }, [roles.length, reduced, introActive]);
 
   useEffect(() => {
     if (roleIndex >= roles.length) setRoleIndex(0);
@@ -61,7 +63,8 @@ export function HeroSection() {
 
           <div className="relative min-w-0">
             <motion.div
-              initial={reduced ? false : { opacity: 0, y: 16 }}
+              data-intro-target="eyebrow"
+              initial={reduced || introActive ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15, ease: EASE_LUX }}
               className="flex items-center gap-4"
@@ -72,7 +75,7 @@ export function HeroSection() {
               </p>
             </motion.div>
 
-            <h1 className="display mt-5 text-ink sm:mt-6">
+            <h1 data-intro-anchor="name" className="display mt-5 text-ink sm:mt-6">
               <span className="sr-only">{name}</span>
               {words.map((word, wordIndex) => (
                 <span
@@ -83,8 +86,9 @@ export function HeroSection() {
                   {word.split('').map((character, charIndex) => (
                     <motion.span
                       key={`${character}-${charIndex}`}
+                      data-intro-target="name-char"
                       className="inline-block"
-                      initial={reduced ? false : { y: '110%', opacity: 0 }}
+                      initial={reduced || introActive ? false : { y: '110%', opacity: 0 }}
                       animate={{ y: '0%', opacity: 1 }}
                       transition={{
                         duration: 1,
@@ -99,7 +103,7 @@ export function HeroSection() {
               ))}
             </h1>
 
-            <div className="mt-4 flex min-h-8 items-center gap-3 sm:mt-6">
+            <div data-intro-target="role" className="mt-4 flex min-h-8 items-center gap-3 sm:mt-6">
               <span className="h-px w-6 bg-taupe" aria-hidden />
               <div className="relative overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
@@ -118,7 +122,8 @@ export function HeroSection() {
             </div>
 
             <motion.p
-              initial={reduced ? false : { opacity: 0, y: 18 }}
+              data-intro-target="intro"
+              initial={reduced || introActive ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.75, ease: EASE_LUX }}
               className="mt-5 max-w-xl text-[15px] leading-[1.8] text-muted sm:mt-7 sm:text-base"
@@ -128,7 +133,8 @@ export function HeroSection() {
             </motion.p>
 
             <motion.div
-              initial={reduced ? false : { opacity: 0, y: 18 }}
+              data-intro-target="cta"
+              initial={reduced || introActive ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.9, ease: EASE_LUX }}
               className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap"
@@ -144,7 +150,8 @@ export function HeroSection() {
             </motion.div>
 
             <motion.div
-              initial={reduced ? false : { opacity: 0 }}
+              data-intro-target="socials"
+              initial={reduced || introActive ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1.1 }}
               className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 sm:mt-10"
@@ -173,7 +180,8 @@ export function HeroSection() {
 
             {(availability || education) && (
               <motion.div
-                initial={reduced ? false : { opacity: 0, y: 14 }}
+                data-intro-target="meta"
+                initial={reduced || introActive ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 1.2, ease: EASE_LUX }}
                 className="glass mt-8 grid gap-5 rounded-2xl p-5 sm:mt-10 sm:grid-cols-2 sm:gap-0 sm:p-6"

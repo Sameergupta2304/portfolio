@@ -40,12 +40,14 @@ export function DesktopNavigation() {
         <div
           ref={barRef}
           data-site-header
+          data-intro-target="nav"
           className={`mt-3 flex items-center justify-between rounded-full px-3 transition-all duration-500 sm:px-5 ${
             scrolled ? 'glass h-14 sm:h-16' : 'h-16 bg-transparent sm:h-20'
           }`}
         >
           <Link
             to="/"
+            data-intro-target="nav-brand"
             className="group flex items-center gap-3 rounded-full px-2"
             aria-label="Sameer Gupta - home"
           >
@@ -64,6 +66,7 @@ export function DesktopNavigation() {
                 <a
                   key={item.id}
                   href={`/#${item.id}`}
+                  data-intro-target="nav-item"
                   aria-current={isActive ? 'location' : undefined}
                   onClick={(event) => {
                     event.preventDefault();
@@ -90,6 +93,7 @@ export function DesktopNavigation() {
           <div className="flex items-center gap-2">
             <a
               href="/#contact"
+              data-intro-target="nav-cta"
               onClick={(event) => {
                 event.preventDefault();
                 goToSection('contact');

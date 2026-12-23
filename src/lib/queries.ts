@@ -10,8 +10,8 @@ import type {
   Overview,
   Owner,
   Profile,
-  Project,
   ProjectSummary,
+  PublicProject,
   SiteSection,
   SiteSettings,
   SkillCategory,
@@ -111,7 +111,7 @@ export function useProject(slug: string | undefined) {
   return useQuery({
     queryKey: qk.project(slug ?? ''),
     enabled: Boolean(slug),
-    queryFn: () => api.get<Project>(`/projects/${slug}/`),
+    queryFn: () => api.get<PublicProject>(`/projects/${slug}/`),
   });
 }
 

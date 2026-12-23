@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useProfile, useSettings, useSocialLinks } from '../../lib/queries';
 import { useIsMobile } from '../../lib/useMediaQuery';
 import { useSectionNavigation } from '../../lib/useSectionNavigation';
+import { ReplayIntroButton } from '../intro/ReplayIntroButton';
 import { MobileFooter } from '../mobile/MobileFooter';
 import { Container } from '../ui/Container';
 import { SocialIcon } from '../ui/SocialIcon';
@@ -103,6 +104,7 @@ function DesktopFooter() {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <span>{settings?.footer_note || 'Designed and built with care.'}</span>
+            <ReplayIntroButton className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white/40 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-muted transition hover:border-taupe hover:text-ink" />
             <button
               type="button"
               onClick={() =>

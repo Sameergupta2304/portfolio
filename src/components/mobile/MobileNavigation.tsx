@@ -94,11 +94,17 @@ export function MobileNavigation() {
         <div
           ref={barRef}
           data-site-header
+          data-intro-target="nav"
           className={`mx-auto flex h-16 w-full max-w-[560px] items-center justify-between px-5 transition-colors duration-500 ${
             scrolled || open ? 'glass border-b border-white/60' : 'bg-transparent'
           }`}
         >
-          <Link to="/" className="flex items-center gap-2.5" aria-label="Sameer Gupta - home">
+          <Link
+            to="/"
+            data-intro-target="nav-brand"
+            className="flex items-center gap-2.5"
+            aria-label="Sameer Gupta - home"
+          >
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white/60 font-serif text-[12px] tracking-wide text-ink">
               SG
             </span>
@@ -110,6 +116,7 @@ export function MobileNavigation() {
           <button
             ref={menuRef}
             type="button"
+            data-intro-target="nav-menu"
             onClick={() => setOpen(true)}
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white/50 px-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink transition hover:border-taupe"
             aria-expanded={open}
