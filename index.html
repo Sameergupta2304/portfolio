@@ -3,14 +3,156 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F5EF" />
     <meta
       name="description"
-      content="Sameer Gupta is a frontend developer and engineering student building clean, responsive, and performance-focused web interfaces."
+      content="Sameer Gupta is a full-stack developer and B.Tech CSE (AI & DS) student building thoughtful, responsive digital experiences with React and Django."
     />
-    <title>Sameer Gupta | Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sameer Gupta" />
+    <meta property="og:title" content="Sameer Gupta - Developer, Builder, Creative Thinker" />
+    <meta
+      property="og:description"
+      content="Building thoughtful digital experiences where engineering meets creativity."
+    />
+    <meta property="og:image" content="/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sameer Gupta - Developer, Builder, Creative Thinker" />
+    <meta
+      name="twitter:description"
+      content="Building thoughtful digital experiences where engineering meets creativity."
+    />
+    <meta name="twitter:image" content="/og-cover.png" />
+    <title>Sameer Gupta | Developer, Builder, Creative Thinker</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="root">
+      <!-- Static, self-contained fallback: visible until React mounts and if the
+           JavaScript bundle ever fails to load. Inline styles on purpose. -->
+      <div
+        style="
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 24px;
+          text-align: center;
+          color: #292820;
+          background-color: #f7f5ef;
+          background-image:
+            radial-gradient(60rem 40rem at 12% -8%, #e9e4d9, transparent 60%),
+            radial-gradient(50rem 36rem at 92% 4%, rgba(196, 182, 156, 0.22), transparent 65%),
+            radial-gradient(46rem 40rem at 50% 108%, rgba(233, 228, 217, 0.75), transparent 70%);
+        "
+      >
+        <div style="max-width: 560px; width: 100%">
+          <div
+            style="
+              margin: 0 auto 28px;
+              display: flex;
+              height: 60px;
+              width: 60px;
+              align-items: center;
+              justify-content: center;
+              border: 1px solid #e5e0d5;
+              border-radius: 999px;
+              background: rgba(255, 255, 255, 0.6);
+              font-family: Georgia, 'Times New Roman', serif;
+              font-size: 15px;
+              letter-spacing: 0.08em;
+            "
+          >
+            SG
+          </div>
+          <p
+            style="
+              margin: 0;
+              font-family: Verdana, sans-serif;
+              font-size: 10px;
+              letter-spacing: 0.32em;
+              text-transform: uppercase;
+              color: #9c896a;
+            "
+          >
+            Portfolio
+          </p>
+          <h1
+            style="
+              margin: 14px 0 0;
+              font-family: Georgia, 'Times New Roman', serif;
+              font-weight: 400;
+              font-size: clamp(38px, 9vw, 68px);
+              line-height: 1;
+              letter-spacing: -0.02em;
+            "
+          >
+            Sameer Gupta
+          </h1>
+          <p
+            style="
+              margin: 16px 0 0;
+              font-family: Georgia, 'Times New Roman', serif;
+              font-style: italic;
+              font-size: 18px;
+              color: #9c896a;
+            "
+          >
+            Developer. Builder. Creative Thinker.
+          </p>
+          <p
+            style="
+              margin: 22px auto 0;
+              max-width: 400px;
+              font-family: Verdana, sans-serif;
+              font-size: 12px;
+              line-height: 1.8;
+              color: #777368;
+            "
+          >
+            Building thoughtful digital experiences where engineering meets creativity.
+          </p>
+          <div style="margin: 30px auto 0; height: 1px; width: 64px; background: #c4b69c"></div>
+          <p style="margin: 24px 0 0; font-family: Verdana, sans-serif; font-size: 11px">
+            <a
+              href="mailto:sameerguptaa00@gmail.com"
+              style="color: #292820; text-decoration: underline; text-underline-offset: 4px"
+              >Email</a
+            >
+            <span style="color: #c4b69c">&nbsp;&middot;&nbsp;</span>
+            <a
+              href="https://github.com/Sameergupta2304"
+              style="color: #292820; text-decoration: underline; text-underline-offset: 4px"
+              >GitHub</a
+            >
+            <span style="color: #c4b69c">&nbsp;&middot;&nbsp;</span>
+            <a
+              href="https://www.linkedin.com/in/sameer-gupta-0a3567333/"
+              style="color: #292820; text-decoration: underline; text-underline-offset: 4px"
+              >LinkedIn</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div
+        style="
+          position: fixed;
+          inset: auto 0 0 0;
+          padding: 14px 20px;
+          background: #292820;
+          color: #f7f5ef;
+          text-align: center;
+          font-family: Verdana, sans-serif;
+          font-size: 12px;
+          line-height: 1.6;
+        "
+      >
+        The interactive portfolio needs JavaScript. You can still reach Sameer at
+        <a href="mailto:sameerguptaa00@gmail.com" style="color: #e9e4d9">sameerguptaa00@gmail.com</a>.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

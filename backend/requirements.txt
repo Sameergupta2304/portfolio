@@ -1,0 +1,10 @@
+Django>=6.0,<6.1
+djangorestframework>=3.18,<3.19
+django-cors-headers>=4.7
+dj-database-url>=2.3
+psycopg[binary]>=3.2
+python-dotenv>=1.1
+Pillow>=11.0
+cloudinary>=1.44
+whitenoise>=6.9
+gunicorn>=23.0
