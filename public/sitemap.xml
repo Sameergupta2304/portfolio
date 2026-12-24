@@ -1,18 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace the base URL with the production domain after deployment. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://portfolio-psi-gray-nha4jb078g.vercel.app/</loc>
+    <loc>https://sameergupta.co.in/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://portfolio-psi-gray-nha4jb078g.vercel.app/work/portfolio-website</loc>
+    <loc>https://sameergupta.co.in/work/sistec-no-dues-management-system</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://portfolio-psi-gray-nha4jb078g.vercel.app/work/furniture-e-commerce-platform</loc>
+    <loc>https://sameergupta.co.in/work/grow-up-gym-fitness</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sameergupta.co.in/work/mobile-store-ecommerce</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sameergupta.co.in/work/furniture-e-commerce</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sameergupta.co.in/work/balaji-kirana-store</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>

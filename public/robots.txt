@@ -3,5 +3,4 @@ Allow: /
 Disallow: /control
 Disallow: /control/
 
-# Replace the domain below with the production URL once deployed.
-Sitemap: https://portfolio-psi-gray-nha4jb078g.vercel.app/sitemap.xml
+Sitemap: https://sameergupta.co.in/sitemap.xml
